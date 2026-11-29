@@ -1,0 +1,103 @@
+services:
+
+  bolke-debug:
+
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    ports:
+      - "127.0.0.1:3000:3000"
+
+    environment:
+      GEMINI_API_KEY: "${GEMINI_API_KEY:-}"
+      GEMINI_MODEL: "${GEMINI_MODEL:-}"
+      GEMINI_FALLBACK_MODELS: "${GEMINI_FALLBACK_MODELS:-}"
+
+      ENABLE_LOCAL_JUDGE: "0"
+      JUDGE_SOCKET: "/judge-ipc/judge.sock"
+
+    volumes:
+      - judge-ipc:/judge-ipc:ro
+
+    depends_on:
+      - judge
+
+    restart: unless-stopped
+
+    cap_drop:
+      - ALL
+
+    security_opt:
+      - no-new-privileges:true
+
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:3000/api/health', timeout=5)"
+
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+
+
+  judge:
+
+    build:
+      context: .
+      dockerfile: Dockerfile.judge
+
+    network_mode: none
+
+    read_only: true
+
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,size=128m,mode=1777
+
+    volumes:
+      - judge-ipc:/judge-ipc
+
+    environment:
+      BOLKE_ISOLATED_RUNNER: "1"
+      ENABLE_LOCAL_JUDGE: "1"
+
+    mem_limit: 768m
+
+    cpus: 1.0
+
+    pids_limit: 96
+
+    cap_drop:
+      - ALL
+
+    cap_add:
+      - SETUID
+      - SETGID
+      - KILL
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+
+    security_opt:
+      - no-new-privileges:true
+
+    restart: unless-stopped
+
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import httpx; t=httpx.HTTPTransport(uds='/judge-ipc/judge.sock'); r=httpx.Client(transport=t).get('http://localhost/health'); r.raise_for_status()"
+
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+
+
+volumes:
+  judge-ipc:
