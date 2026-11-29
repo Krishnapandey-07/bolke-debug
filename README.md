@@ -1,741 +1,427 @@
 <div align="center">
+<img src="Frontend/public/bolke.svg" width="90" alt="Bolke Debug Logo"/>
 
-🎙️ BOLKE DEBUG
+BOLKE DEBUG
 
 Think. Speak. Code.
 
-What if coding platforms evaluated your thinking before evaluating your code?
+Don’t just write the right code. Understand why it’s right.
 
-A voice-first AI programming tutor that transforms how students learn, understand and implement algorithms.
+A voice-first AI programming tutor that evaluates your reasoning before unlocking your coding environment.
 
 <br/>
 
-Built for the Wispr Flow × Scaler Hackathon 2026
-
-Inclusive Education · Artificial Intelligence · Voice-First Learning
-
-Getting Started • Features • Architecture • Roadmap
+Wispr Flow × Scaler Hackathon 2026 · Inclusive Education
 
 </div>
 
 ⸻
 
-💭 The Question That Started Everything
+🧠 Correct Code ≠ Correct Understanding
 
-A student submits a solution.
+A student submits a solution. Every test case passes.
 
-All test cases pass.
+But do they actually understand the algorithm?
 
-But does the student actually understand the algorithm?
+Traditional coding platforms rarely answer this question.
 
-Most programming platforms cannot answer that question.
+Bolke Debug changes the learning process by requiring students to explain their logic naturally, receive contextual AI feedback and demonstrate understanding before writing code.
 
-They evaluate what students write, not what students understand.
+<div align="center">
 
-With AI-generated solutions, memorized algorithms and increasingly accessible coding assistants, producing correct code does not necessarily demonstrate genuine understanding.
+Traditional Coding	Bolke Debug
+Read	Think
+Code	Speak
+Submit	Understand
+Score	Code & Validate
 
-Bolke Debug introduces a different approach.
-
-Before you write the code, explain the logic.
-
-⸻
-
-🎯 The Problem
-
-Traditional programming education has three fundamental gaps.
-
-Problem	Consequence
-Memorization over understanding	Students reproduce solutions without understanding them.
-Output-based evaluation	Correct answers can hide incorrect reasoning.
-Language barriers	Students struggle to communicate technical concepts in unfamiliar languages.
-
-Students can often explain their thoughts more naturally through speech than through formal written responses.
-
-Yet most coding platforms are designed primarily around typing, submitting and scoring.
-
-Understanding deserves to be evaluated, too.
+</div>
 
 ⸻
 
-💡 Our Solution
+🎙️ See How It Works
 
-Bolke Debug is a voice-first programming education platform that combines conversational AI tutoring with interactive coding assessments.
+flowchart LR
+    A["🎯 Problem"] --> B["🎙️ Speak"]
+    B --> C{"🧠 AI Tutor"}
+    C -->|Refine| B
+    C -->|Approved| D["🔓 Unlock IDE"]
+    D --> E["💻 Code"]
+    E --> F["✅ Submit"]
+    style C fill:#7c3aed,color:#fff,stroke:#a78bfa
+    style D fill:#4c1d95,color:#fff,stroke:#8b5cf6
+    style F fill:#065f46,color:#fff,stroke:#10b981
 
-Instead of immediately providing access to a code editor, Bolke Debug asks students to verbally explain their intended solution.
+Student: Main maximum ko first element se initialize karunga, phir har element ko compare karke update karunga.
 
-The AI tutor:
+AI Tutor: बिल्कुल सही! आपका approach negative numbers के लिए भी काम करेगा क्योंकि आपने maximum को पहले element से initialize किया है।
 
-* Evaluates the student’s algorithmic reasoning.
-* Identifies conceptual mistakes.
-* Understands contextual explanations.
-* Asks meaningful follow-up questions.
-* Provides teacher-style feedback.
-* Approves valid approaches.
-* Unlocks the coding environment.
+🔓 Logic approved. Code editor unlocked.
 
-Students then implement their solution and validate it against programming test cases.
-
-The result is a learning experience that encourages both conceptual understanding and practical implementation.
-
-⸻
-
-🔄 The Learning Experience
-
-flowchart TD
-    A["🎯 Choose a problem"] --> B["🎙️ Explain your logic"]
-    B --> C["🧠 AI evaluates reasoning"]
-    C --> D{"Logic understood?"}
-    D -->|Not yet| E["💡 Feedback and follow-up"]
-    E --> B
-    D -->|Approved| F["🔓 Unlock code editor"]
-    F --> G["💻 Implement solution"]
-    G --> H["🧪 Run test cases"]
-    H --> I["📤 Submit solution"]
-    I --> J{"All tests passed?"}
-    J -->|No| G
-    J -->|Yes| K["✅ Problem solved"]
-
-A different way to learn
-
-Traditional platform:
-Problem → Code → Test → Score
-Bolke Debug:
-Problem → Think → Speak → Understand → Code → Test → Improve
+Illustrative tutoring interaction.
 
 ⸻
 
 ✨ Features
 
-🎙️ Voice-First Interaction
+<table>
+<tr>
+<td width="50%">
 
-Express algorithmic thinking naturally using Wispr Flow.
+🎙️ Voice-First Learning
 
-Students can focus on their reasoning instead of worrying about typing speed, spelling or formal sentence construction.
+Explain algorithms naturally using Wispr Flow instead of typing lengthy explanations.
 
-🧠 Context-Aware AI Tutor
+</td>
+<td width="50%">
 
-Powered by Google Gemini, the tutor evaluates the meaning of an explanation rather than relying exclusively on predefined keywords.
+🧠 Intelligent AI Tutor
 
-It provides conversational feedback, identifies reasoning gaps and encourages students to correct misconceptions.
+Context-aware evaluation, follow-up questions, hints and teacher-style feedback.
 
-🌐 Multilingual Learning
+</td>
+</tr>
+<tr>
+<td>
 
-Explain programming concepts in:
+🌐 Multilingual Reasoning
 
-* English
-* Hindi
-* Hinglish
+Express technical concepts in English, Hindi or Hinglish.
 
-Students can communicate technical reasoning in the language they are most comfortable using.
+</td>
+<td>
 
-🔐 Reasoning-Based IDE Unlocking
+🔐 Reasoning-Gated IDE
 
-The coding environment remains locked until the student’s explanation is approved by the tutor.
+The editor unlocks only after the tutor approves the student’s approach.
 
-Understanding becomes part of the learning workflow rather than an optional activity.
+</td>
+</tr>
+<tr>
+<td>
 
-💬 Conversational Memory
+💻 Integrated Code Judge
 
-The tutor remembers previous messages within a problem’s conversation, allowing students to refine their answers without repeatedly explaining the entire approach.
+Write, run and submit Java, Python and JavaScript solutions.
 
-🔊 Teacher-Style Voice Feedback
+</td>
+<td>
 
-Browser-based speech synthesis allows students to listen to AI-generated explanations, creating a more conversational tutoring experience.
+⚡ AI Model Failover
 
-💻 Integrated Coding Environment
+Automatically attempts backup models when configured Gemini models become unavailable.
 
-Powered by Monaco Editor, the same editor technology used by Visual Studio Code.
+</td>
+</tr>
+<tr>
+<td>
 
-Supports syntax highlighting and coding in three programming languages.
+💾 Persistent Progress
 
-Language	Supported
-Java	✅
-Python	✅
-JavaScript	✅
+Automatically saves code drafts, conversations and solved problems.
 
-🧪 Automated Code Evaluation
+</td>
+<td>
 
-Eight programming problems, each with ten test cases.
+📴 No-Key Practice
 
-Evaluation	Test cases
-Run Code	3 visible cases
-Submit Code	10 total cases
-Complete problem library	80 cases
+Launch and execute code without mandatory AI credentials using limited offline evaluation.
 
-The judge distinguishes between accepted solutions, incorrect outputs and execution failures.
-
-⚡ Automatic AI Model Failover
-
-When a configured Gemini model becomes unavailable or reaches its quota, Bolke Debug attempts alternative configured models.
-
-This reduces dependence on a single model and improves resilience to temporary API failures.
-
-💾 Persistent Learning Progress
-
-Bolke Debug automatically preserves:
-
-* Unlocked problems
-* Solved problems
-* Language-specific code drafts
-* Tutor conversations
-* Selected problems
-* Learning progress
-
-Progress is stored locally in the student’s browser without requiring an account or database.
-
-📴 Limited Offline Practice
-
-Bolke Debug can start and execute programming submissions without Gemini credentials.
-
-A limited rule-based evaluator provides basic reasoning practice when AI configuration is absent.
-
-⸻
-
-🏆 Why Bolke Debug?
-
-Capability	Typical coding judge	General AI chatbot	Bolke Debug
-Code execution	✅	Varies	✅
-Automated test cases	✅	Varies	✅
-Conversational tutoring	Varies	✅	✅
-Natural voice input	Varies	Varies	✅
-Multilingual reasoning	Varies	✅	✅
-Reasoning-gated coding	Rare	❌	✅
-Integrated learning progression	Varies	Varies	✅
-No-key application startup	Varies	Varies	✅
-
-Bolke Debug brings tutoring, reasoning evaluation and programming practice into a single structured learning workflow.
-
-⸻
-
-🏗️ System Architecture
-
-flowchart TB
-    Student["👤 Student"]
-    subgraph Interaction["Voice and Interaction Layer"]
-        Wispr["🎙️ Wispr Flow"]
-        Speech["🔊 Browser Speech Synthesis"]
-    end
-    subgraph Frontend["React Frontend"]
-        Problems["Problem Library"]
-        Tutor["Conversational Tutor"]
-        Gate["Reasoning Gate"]
-        Editor["Monaco Editor"]
-        Progress["Progress Tracker"]
-        Storage["Browser localStorage"]
-    end
-    subgraph Application["Application Container"]
-        API["FastAPI"]
-        Evaluator["Reasoning Evaluator"]
-        Failover["Model Failover"]
-        Offline["Offline Evaluator"]
-        Router["Judge Router"]
-    end
-    subgraph AI["External AI Service"]
-        Gemini["Google Gemini"]
-    end
-    subgraph Judge["Restricted Judge Container"]
-        Runner["Execution Supervisor"]
-        Java["Java"]
-        Python["Python"]
-        JS["JavaScript"]
-        Tests["Test Case Evaluation"]
-    end
-    Student --> Wispr
-    Wispr --> Tutor
-    Tutor --> API
-    API --> Evaluator
-    Evaluator --> Failover
-    Failover --> Gemini
-    Evaluator --> Offline
-    Evaluator --> Tutor
-    Tutor --> Speech
-    Tutor --> Gate
-    Gate --> Editor
-    Problems --> Editor
-    Editor --> API
-    API --> Router
-    Router -->|"Private Unix Socket"| Runner
-    Runner --> Java
-    Runner --> Python
-    Runner --> JS
-    Java --> Tests
-    Python --> Tests
-    JS --> Tests
-    Tests --> API
-    API --> Progress
-    Progress --> Storage
-    Editor --> Storage
-    Tutor --> Storage
-
-Architectural principles
-
-Modularity: Independent frontend components, backend services and execution responsibilities.
-
-Resilience: Configurable Gemini model failover and bounded execution.
-
-Accessibility: Natural language input and multilingual conversational tutoring.
-
-Reproducibility: Docker-based setup with one-command startup.
-
-Isolation: Separate application and execution containers without exposing the host Docker socket.
-
-⸻
-
-🛠️ Technology Stack
-
+</td>
+</tr>
+</table>
 <div align="center">
 
-Layer	Technologies
-Frontend	React · Vite
-UI and Styling	Tailwind CSS · Lucide React
-Animations	Framer Motion
-Code Editor	Monaco Editor
-Backend	Python · FastAPI · Uvicorn
-AI	Google Gemini
-Voice Input	Wispr Flow
-Voice Output	Web Speech API
-HTTP Communication	HTTPX
-Execution	Java · Python · Node.js
-Persistence	Browser localStorage
-Infrastructure	Docker · Docker Compose
-Inter-service Communication	Unix Domain Socket
+Programming Problems	Test Cases	Languages	Setup Commands
+8	80	3	1
 
 </div>
 
 ⸻
 
-🚀 Getting Started
+🚀 Quick Start
 
-Prerequisites
-
-* Git
-* Docker Desktop or Docker Engine with Docker Compose
-* A modern web browser
-
-Wispr Flow is required for the intended voice dictation experience. The application can also accept typed explanations.
-
-1. Clone the repository
+All you need is Docker, Git and a browser.
 
 git clone https://github.com/Krishnapandey-07/bolke-debug.git
 cd bolke-debug
-
-2. Start the application
-
 docker compose up --build
 
-3. Open Bolke Debug
+Open localhost:3000
 
-Navigate to:
+No mandatory API keys. No manual dependency installation. No database configuration.
 
-http://localhost:3000
+<details>
+<summary><b>🤖 Enable full Gemini AI tutoring</b></summary>
+<br/>
 
-That’s it.
-
-No manual npm installation.
-
-No manual Python installation.
-
-No mandatory API key.
-
-No mandatory environment file.
-
-Docker automatically builds the frontend, installs backend dependencies and starts the application and execution services.
-
-Stop the application
-
-docker compose down
-
-Run in detached mode
-
-docker compose up -d --build
-
-View application logs
-
-docker compose logs -f
-
-⸻
-
-🤖 Enable the Full AI Experience
-
-Gemini configuration is optional.
-
-Without credentials, Bolke Debug launches in limited offline practice mode.
-
-To enable semantic reasoning evaluation and conversational AI tutoring:
-
-1. Create an environment file
+Create your environment file:
 
 cp .env.example .env
 
-2. Configure Gemini
+Configure your available Gemini models:
 
 GEMINI_API_KEY=your_private_api_key
 GEMINI_MODEL=your_supported_model
 GEMINI_FALLBACK_MODELS=comma_separated_backup_models
 
-Use models available to your Google AI Studio project.
+Restart:
 
-3. Restart the application
+docker compose up -d --force-recreate
 
-docker compose up -d --build --force-recreate
+Never commit your private environment file.
 
-4. Verify the backend
+Without Gemini credentials, the application uses a limited rule-based evaluator.
 
-curl http://localhost:3000/api/health
-
-API credentials are passed to the application container at runtime and are not embedded in the frontend bundle.
-
-Never commit your .env file or share your API key publicly.
-
-⸻
-
-🎙️ Using Wispr Flow
-
-Bolke Debug is designed around natural voice-based explanations.
+</details>
+<details>
+<summary><b>🎙️ Configure Wispr Flow</b></summary>
+<br/>
 
 1. Install and configure Wispr Flow.
-2. Open Bolke Debug.
-3. Select a programming problem.
-4. Click the tutor’s microphone interface to focus the explanation field.
-5. Activate Wispr Flow using your configured shortcut.
-6. Explain your algorithm naturally.
-7. Submit the transcribed explanation.
-8. Listen to or read the AI tutor’s feedback.
-9. Refine your reasoning until the editor unlocks.
+2. Select a problem in Bolke Debug.
+3. Click the tutor’s microphone interface to focus the input.
+4. Activate Wispr Flow using your configured shortcut.
+5. Speak your algorithmic approach.
+6. Submit your transcribed explanation.
 
-Wispr Flow handles system-level speech-to-text. Bolke Debug receives the transcribed explanation through its input interface.
+Wispr Flow handles system-level dictation. Bolke Debug evaluates the resulting text.
 
-Example explanation
+Typed input is also supported.
 
-Problem: Find Maximum Element in an Array
-
-Student:
-
-Main maximum variable ko array ke first element se initialize karunga. Phir loop se har element ko compare karunga. Agar koi element maximum se bada hai, toh maximum update karunga. Finally maximum return karunga.
-
-Illustrative tutor response:
-
-बिल्कुल सही! आपने maximum को पहले element से initialize किया है, इसलिए आपका approach negative numbers के लिए भी सही काम करेगा। अब आप अपना solution implement कर सकते हैं।
-
-Logic Approved ✓
-Code Editor Unlocked 🔓
-
-The student can now implement the algorithm in their preferred programming language.
+</details>
+<details>
+<summary><b>🛠️ Useful Docker commands</b></summary>
+<br/>
+# Start in detached mode
+docker compose up -d --build
+# Check application health
+curl http://localhost:3000/api/health
+# View logs
+docker compose logs -f
+# Stop the application
+docker compose down
+</details>
 
 ⸻
 
-📚 Problem Library
+🧩 Architecture
 
-#	Problem	Core Concept
-01	Find Maximum	Array Traversal
-02	Find Minimum	Array Traversal
-03	Find Target	Linear Search
-04	Reverse Array	Array Manipulation
-05	Find Duplicates	Duplicate Detection
-06	Sort Array	Sorting
-07	Move Zeroes	In-place Array Manipulation
-08	Binary Search	Searching
+flowchart TB
+    U["👤 Student"]
+    W["🎙️ Wispr Flow"]
+    F["React + Monaco Editor"]
+    
+    subgraph App["Application Container"]
+        A["FastAPI"]
+        T["AI Tutor"]
+        M["Model Failover"]
+        O["Offline Evaluator"]
+    end
+    subgraph Judge["Restricted Judge Container"]
+        J["Execution Supervisor"]
+        P["Python"]
+        V["Java"]
+        N["JavaScript"]
+    end
+    G["Google Gemini"]
+    S["Browser Storage"]
+    U --> W --> F
+    F <-->|REST API| A
+    A --> T
+    T --> M --> G
+    T --> O
+    A <-->|Unix Socket| J
+    J --> P
+    J --> V
+    J --> N
+    F <--> S
+    style F fill:#4c1d95,color:#fff
+    style T fill:#7c3aed,color:#fff
+    style J fill:#065f46,color:#fff
+<div align="center">
 
-Each problem follows a structured learning cycle:
+One application port · Two isolated services · No host Docker socket
 
-Understand → Explain → Receive Feedback → Implement → Validate
-
-⸻
-
-📁 Project Structure
-
+</div>
+<details>
+<summary><b>📁 Explore the project structure</b></summary>
+<br/>
 bolke-debug/
-│
 ├── Frontend/
-│   ├── public/
-│   ├── src/
-│   │   ├── components/
-│   │   ├── data/
-│   │   ├── hooks/
-│   │   ├── services/
-│   │   ├── App.jsx
-│   │   └── main.jsx
-│   │
-│   ├── index.html
-│   ├── package.json
-│   ├── package-lock.json
-│   └── vite.config.js
-│
+│   └── src/
+│       ├── components/
+│       ├── data/
+│       ├── hooks/
+│       └── services/
 ├── Backend/
 │   ├── data/
 │   ├── models/
 │   ├── routes/
 │   ├── services/
-│   │   ├── evaluator.py
-│   │   ├── fallback.py
-│   │   ├── executor.py
-│   │   └── packaged_runner.py
-│   │
 │   ├── main.py
-│   ├── judge_main.py
-│   └── requirements.txt
-│
+│   └── judge_main.py
 ├── Dockerfile
 ├── Dockerfile.judge
 ├── docker-compose.yml
-├── .dockerignore
-├── .gitignore
-├── .env.example
-└── README.md
+└── .env.example
+</details>
+<details>
+<summary><b>📡 API endpoints</b></summary>
+<br/>
+
+Method	Endpoint	Purpose
+GET	/api/health	Application health
+POST	/api/explain	Evaluate reasoning
+POST	/api/judge	Run or submit code
+
+</details>
 
 ⸻
 
-🔌 API Reference
+💻 Problem Library
 
-Application Health
+Problem	Concept	Test Cases
+Find Maximum	Array Traversal	10
+Find Minimum	Array Traversal	10
+Find Target	Linear Search	10
+Reverse Array	Array Manipulation	10
+Find Duplicates	Duplicate Detection	10
+Sort Array	Sorting	10
+Move Zeroes	Array Manipulation	10
+Binary Search	Searching	10
 
-GET /api/health
+Run: 3 visible test cases.
 
-Returns application health and configured evaluation information.
-
-Reasoning Evaluation
-
-POST /api/explain
-
-Example request:
-
-{
-  "problem_id": "max",
-  "transcript": "Initialize maximum with the first element and compare it with every element.",
-  "history": []
-}
-
-Evaluates the student’s explanation and returns feedback and approval information.
-
-Code Evaluation
-
-POST /api/judge
-
-Example request:
-
-{
-  "problem_id": "max",
-  "language": "python",
-  "code": "class Solution:\n    def findMax(self, arr):\n        return max(arr)",
-  "action": "submit"
-}
-
-Executes a submission against the appropriate test suite and returns execution results.
+Submit: All 10 test cases.
 
 ⸻
 
-🛡️ Execution Architecture and Security
+🛠️ Built With
 
-Student submissions execute within a dedicated judge container.
+<div align="center">
+<img src="https://skillicons.dev/icons?i=react,vite,tailwind,js,python,java,nodejs,fastapi,docker,git,github&perline=11" alt="Technology stack"/>
 
-The execution environment includes:
+React · Monaco Editor · FastAPI · Gemini · Wispr Flow · Docker
 
-Protection	Implementation
-External network access	Disabled for judge
-Host Docker socket	Not exposed
-Student process permissions	Unprivileged user
-Container filesystem	Read-only
-Temporary storage	Size restricted
-CPU usage	Restricted
-Memory usage	Restricted
-Process creation	Restricted
-Execution duration	Time limited
-Program output	Size limited
-AI credentials	Not provided to judge
-Application exposure	Localhost only
-
-These controls reduce the risks associated with executing student-written programs.
-
-However, Bolke Debug is currently a controlled hackathon prototype. Its execution environment is not a production-hardened sandbox and should not be exposed to unrestricted public submissions without additional isolation and security review.
+</div>
 
 ⸻
 
-⚙️ External Dependencies
+🌍 Built for Inclusive Education
 
-Dependency	Purpose	Availability considerations
-Google Gemini	Semantic reasoning evaluation	API quotas, pricing and service availability
-Wispr Flow	Voice transcription	Separate installation and service availability
-Browser Speech Synthesis	Spoken tutor feedback	Browser and operating-system voice support
-Docker	Reproducible runtime	Required for packaged execution
+Bolke Debug explores a world where students are not restricted by formal English, typing speed or traditional assessment methods.
 
-When Gemini is unavailable
+Designed for programming beginners, computer science students, multilingual learners and educators.
 
-* Configured backup models are attempted.
-* Model cooldowns reduce repeated failed requests.
-* API failures are communicated to the student.
-* The code judge remains independent of the AI service.
-
-When no Gemini credentials are configured, limited rule-based reasoning evaluation is available.
-
-This offline evaluator is not equivalent to full semantic AI tutoring and may misclassify valid explanations.
-
-When Wispr Flow is unavailable
-
-Students can type their explanations directly into the tutor interface.
-
-Operating costs
-
-The local application does not require a hosted database or paid execution API.
-
-Full AI functionality may incur Gemini API costs depending on model selection, usage and project billing configuration. Wispr Flow availability and pricing depend on the user’s plan.
+Our mission: Make understanding more important than memorization.
 
 ⸻
 
-🎓 Who Is It For?
+🛡️ Reliability, Privacy & Limitations
 
-Programming Beginners
+<details>
+<summary><b>🔒 How is student code executed?</b></summary>
+<br/>
 
-Build conceptual understanding before developing a habit of copying solutions.
+A dedicated judge container runs student submissions with:
 
-Computer Science Students
+* Disabled external network access
+* Restricted CPU, memory and processes
+* Read-only container filesystem
+* Execution and output limits
+* Unprivileged student processes
+* No host Docker socket or Gemini credentials
 
-Practise explaining algorithmic approaches while preparing for technical assessments.
+This is a controlled local prototype, not a production-hardened public sandbox. Hidden tests are not tamper-proof.
 
-Students Facing Language Barriers
+</details>
+<details>
+<summary><b>⚡ What happens when external services fail?</b></summary>
+<br/>
 
-Communicate programming concepts using familiar languages and natural speech.
+Dependency	Alternative or mitigation
+Gemini quota exhausted	Configured model failover
+No Gemini credentials	Limited rule-based evaluation
+Wispr Flow unavailable	Typed explanations
+Speech synthesis unavailable	Written tutor feedback
 
-Educators
+If all configured Gemini models fail, the application reports the failure rather than silently presenting a misleading AI verdict.
 
-Explore reasoning-first assessment methods that complement conventional test-case-based evaluation.
+Code execution remains independent of Gemini.
 
-Interview Preparation
+</details>
+<details>
+<summary><b>💰 What does it cost?</b></summary>
+<br/>
 
-Develop the habit of communicating a solution before implementing it.
+Local execution requires no paid hosting, database or execution API.
+
+Gemini usage and Wispr Flow may incur costs depending on the selected models, usage and subscription plans.
+
+</details>
+<details>
+<summary><b>⚠️ Current limitations and privacy</b></summary>
+<br/>
+
+* AI reasoning evaluation is not infallible.
+* Offline evaluation has limited accuracy.
+* Speech quality depends on system voices.
+* Progress and conversations are stored in the browser.
+* With Gemini enabled, explanations are sent to the configured AI service.
+* Browser storage is not a secure assessment record.
+* Production deployment requires additional security hardening.
+
+</details>
 
 ⸻
 
-♿ Inclusive Education
+🗺️ What’s Next?
 
-Programming is a global skill, but learning environments frequently assume proficiency in formal English and comfortable keyboard interaction.
-
-Bolke Debug explores a more flexible approach.
-
-Students can express their reasoning through natural language and receive feedback in a familiar language.
-
-The project is designed around three ideas:
-
-Language should not become an unnecessary barrier to demonstrating technical understanding.
-
-Incorrect reasoning should become an opportunity for learning rather than simply a failed submission.
-
-Correct output should not be the only measure of programming knowledge.
-
-Voice interaction is optional, preserving access for students who prefer or require typed input.
-
-⸻
-
-📊 Product Philosophy
-
-Bolke Debug separates two important dimensions of learning.
-
-Conceptual understanding	Practical implementation
-Can the student explain the approach?	Can the student implement it?
-Does the reasoning make sense?	Does the code produce correct results?
-Are important cases considered?	Do the test cases pass?
-
-Both matter.
-
-Neither alone guarantees mastery.
-
-⸻
-
-🧭 Future Roadmap
-
-Phase 1 — Improve Learning Quality
-
-* Expanded algorithm library
-* Adaptive problem difficulty
-* More accurate reasoning evaluation
-* Algorithm visualizations
-* Personalized hints
-
-Phase 2 — Improve Accessibility
-
-* Additional regional languages
-* More natural voice feedback
-* Improved keyboard and screen-reader accessibility
-* Better low-bandwidth support
-
-Phase 3 — Educational Integration
-
-* Student accounts
-* Cross-device progress synchronization
+* Voice-first learning workflow
+* Multilingual AI tutoring
+* Reasoning-based editor unlocking
+* Three-language code execution
+* Persistent student progress
+* One-command Docker startup
+* Adaptive learning paths
+* Regional language expansion
 * Educator dashboards
-* Classroom assignments
-* Learning analytics
-* Institution-level pilot programs
-
-Phase 4 — Production Infrastructure
-
-* Hardened per-submission execution isolation
-* Scalable execution queues
-* Rate limiting and abuse prevention
-* Automated regression testing
-* Production monitoring
+* Cross-device synchronization
+* Production-grade execution isolation
 
 ⸻
 
-⚠️ Current Limitations
+👥 The Team
 
-* The AI tutor can occasionally misunderstand valid reasoning.
-* Gemini quotas and outages can affect full AI functionality.
-* Offline evaluation is limited and rule-based.
-* Speech synthesis quality varies across devices.
-* Wispr Flow requires separate configuration.
-* Browser-stored progress is not synchronized across devices.
-* Local progress is not suitable as a secure academic assessment record.
-* Hidden test cases are not tamper-proof against adversarial submissions.
-* Production deployment requires additional execution security.
-
-Bolke Debug is a functional prototype exploring a reasoning-first approach to programming education, rather than a finished institutional assessment system.
-
-⸻
-
-👥 Meet the Team
-
+<div align="center">
 <table>
 <tr>
-<td align="center">
+<td align="center" width="250">
+<img src="https://github.com/Krishnapandey-07.png?size=120" width="90" alt="Krishna's GitHub avatar"/>
 
 Krishna Pandey
 
 Co-Creator
 
-GitHub
-
 </td>
-<td align="center">
+<td align="center" width="250">
 
 Nikunj Sachdeva
 
 Co-Creator
 
+Bolke Debug
+
 </td>
 </tr>
 </table>
 
-Built through collaboration, experimentation and a shared interest in improving how students learn programming.
+Built for the Wispr Flow × Scaler Hackathon 2026
 
 ⸻
 
-🏅 Hackathon
-
-Wispr Flow × Scaler Hackathon 2026
-
-Theme: Inclusive Education
-
-Project: Bolke Debug
-
-Category: AI-powered, voice-first programming education
-
-Our goal is to demonstrate how voice technology and contextual artificial intelligence can create a more accessible and understanding-focused programming experience.
-
-⸻
-
-<div align="center">
-
-The future of programming education should not just ask:
+The future of coding education shouldn’t just ask:
 
 “Does your code work?”
 
@@ -744,13 +430,8 @@ It should also ask:
 “Do you understand why?”
 
 <br/>
+<img src="Frontend/public/bolke.svg" width="45" alt="Bolke Debug"/>
 
-🎙️ Think. Speak. Code.
-
-BOLKE DEBUG
-
-Made for curious minds, not just correct answers.
-
-⭐ Star this repository if you believe understanding matters more than memorization.
+Think. Speak. Code.
 
 </div>
